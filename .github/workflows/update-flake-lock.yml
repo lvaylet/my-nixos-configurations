@@ -29,8 +29,29 @@ jobs:
         uses: DeterminateSystems/magic-nix-cache-action@v9
 
       - name: Update flake.lock
+        id: update
         uses: DeterminateSystems/update-flake-lock@v29
         with:
           commit-msg: 'chore(flake): update flake.lock'
           pr-title: 'chore(flake): update Nix flake inputs'
           branch: 'chore/update-flake-lock'
+
+      - name: Checkout update PR branch
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        uses: actions/checkout@v4
+        with:
+          ref: chore/update-flake-lock
+
+      - name: Synchronize Caddy withPlugins hash
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        run: nix shell --inputs-from . nixpkgs#just -c just update-caddy-hash
+
+      - name: Commit updated Caddy hash
+        if: steps.update.outputs.pull-request-operation == 'created' || steps.update.outputs.pull-request-operation == 'updated'
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          file_pattern: modules/services/caddy.nix
+          commit_message: 'chore(caddy): synchronize withPlugins derivation hash'
+          commit_user_name: 'github-actions[bot]'
+          commit_user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_author: 'github-actions[bot] <github-actions[bot]@users.noreply.github.com>'
