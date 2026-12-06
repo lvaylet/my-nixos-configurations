@@ -91,8 +91,12 @@
 
   # Declarative Disk Partitioning (Disko)
   # ---
-  # Don't boot before `/nix` is mounted.
+  # Don't boot before `/nix` and `/persistent` are mounted.
+  # `/persistent` must be mounted in initrd so `preservation` can bind-mount
+  # `inInitrd = true` paths (`/var/lib/nixos`, `/etc/machine-id`) from durable
+  # storage instead of creating them on the ephemeral `tmpfs` root.
   fileSystems."/nix".neededForBoot = true;
+  fileSystems."/persistent".neededForBoot = true;
 
   # Set up an ephemeral root.
   disko.devices.nodev = {

@@ -3,6 +3,17 @@
     nixos = {vars, ...}: {
       boot.tmp.cleanOnBoot = true;
 
+      # `/persistent` must be mounted in initrd so `inInitrd = true` entries below
+      # (`/var/lib/nixos` UID/GID maps and `/etc/machine-id`) bind-mount from
+      # persistent storage instead of being recreated on the ephemeral `tmpfs` root.
+      fileSystems."/persistent".neededForBoot = true;
+
+      # `systemd-machine-id-commit.service` is not relevant (and fails on first boot)
+      # when `/etc/machine-id` is bind-mounted in initrd by `preservation`.
+      systemd.suppressedSystemUnits = [
+        "systemd-machine-id-commit.service"
+      ];
+
       preservation = {
         enable = true;
 
