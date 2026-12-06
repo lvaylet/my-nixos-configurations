@@ -35,6 +35,12 @@
       };
       users.groups.sgdf-tools = {};
 
+      # Ensure `/var/lib/sgdf-tools` and all preserved files inside (`sgdf.db`, `sgdf-tools.env`)
+      # remain owned by `sgdf-tools:sgdf-tools` without altering their file modes (`-`).
+      systemd.tmpfiles.rules = [
+        "Z /var/lib/sgdf-tools - sgdf-tools sgdf-tools -"
+      ];
+
       # Wait for `/var/lib/sgdf-tools` persistent mount before starting the service,
       # and bootstrap a random Bearer token in `/var/lib/sgdf-tools/sgdf-tools.env` on first launch.
       systemd.services.sgdf-api = {
