@@ -35,12 +35,6 @@
     # Seamless integration of Git hooks with Nix.
     git-hooks.url = "github:cachix/git-hooks.nix";
 
-    # OpenCode AI coding agent (v2)
-    opencode = {
-      url = "github:anomalyco/opencode/v2.1.4";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Declarative AI agent skills
     mattpocock-skills = {
       url = "github:mattpocock/skills";
