@@ -245,27 +245,6 @@
         "type": "github"
       }
     },
-    "opencode": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1792750491,
-        "narHash": "sha256-ggL24qwcafvNzn1g0/UYk1PcHy8OJeLARZSicET10Zo=",
-        "owner": "anomalyco",
-        "repo": "opencode",
-        "rev": "68bc26b7da1990ce10ffecfbc1e09eb13aa5d824",
-        "type": "github"
-      },
-      "original": {
-        "owner": "anomalyco",
-        "ref": "v2.1.4",
-        "repo": "opencode",
-        "type": "github"
-      }
-    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -293,7 +272,6 @@
         "mattpocock-skills": "mattpocock-skills",
         "nixpkgs": "nixpkgs_2",
         "noctalia": "noctalia",
-        "opencode": "opencode",
         "preservation": "preservation",
         "sgdf-tools": "sgdf-tools"
       }

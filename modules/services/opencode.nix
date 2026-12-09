@@ -52,7 +52,7 @@ in {
       vars,
       ...
     }: let
-      opencodePackage = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+      opencodePackage = pkgs.opencode;
       opencodeSkillsDir = mkOpencodeSkillsDir {inherit inputs pkgs;};
       opencodeConfigFile = pkgs.writeText "opencode.json" (builtins.toJSON {
         "$schema" = "https://opencode.ai/config.json";
@@ -174,7 +174,7 @@ in {
       pkgs,
       ...
     }: let
-      opencodePackage = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
+      opencodePackage = pkgs.opencode;
       opencodeSkillsDir = mkOpencodeSkillsDir {inherit inputs pkgs;};
     in {
       programs.opencode = {
@@ -197,15 +197,9 @@ in {
       };
     };
 
-    darwin = {
-      inputs,
-      pkgs,
-      ...
-    }: let
-      opencodePackage = inputs.opencode.packages.${pkgs.stdenv.hostPlatform.system}.opencode;
-    in {
+    darwin = {pkgs, ...}: {
       environment.systemPackages = [
-        opencodePackage
+        pkgs.opencode
         pkgs.nodejs
         pkgs.uv
       ];
